@@ -2,8 +2,6 @@ from openai import OpenAI
 from dotenv import load_dotenv
 import os
 import json_formats
-import json
-
 
 
 def get_resume_bullets():
@@ -24,6 +22,6 @@ def get_resume_bullets():
         store=True,
         #   summary="detailed",
         service_tier="default",
-        text_format = json_formats.Resume,
+        text_format=json_formats.Resume,
     )
     return response
