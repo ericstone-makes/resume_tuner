@@ -1,0 +1,43 @@
+\documentclass{resume} % Use the custom resume.cls style
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage[left=0.6in,top=0.6in,right=0.6in,bottom=0.6in]{geometry} % Document margins
+\newcommand{\tab}[1]{\hspace{.2667\textwidth}\rlap{#1}}
+\newcommand{\itab}[1]{\hspace{0em}\rlap{#1}}
+\name{Eric Stone} % Your name
+\address{(908)-655-5474 -- ericstone111@gmail.com -- \href{https://www.linkedin.com/in/ericstone111/}{LinkedIn}}
+
+\begin{document}
+
+\begin{rSection}{Skills}
+{% for skill_family in resume.skills %}
+\item \textbf{{ skill_family.name }}: 
+{% for skill in skill_family.family %}
+{{ skill.skill }}{% if not loop.last %}\(\cdot\) {% endif %}
+{% endfor %}
+{% endfor %}
+\end{rSection}
+
+\begin{rSection}{Experience}
+
+{% for job in resume.jobs %}
+\begin{rSubsection}{ {{ job.title }} }{ {{ job.start_date }} - {{ job.end_date }} }{ {{ job.company }} }{ {{ job.location }} }
+    {% for bullet in job.bullets %}
+    \item {{ bullet.content }}
+    {% endfor %}
+\end{rSubsection}
+{% endfor %}
+
+\end{rSection}
+
+\begin{rSection}{Education}
+
+{\bf University of Utah} \hfill {\em 2019-2022} \\
+M.S. Biomedical Engineering \hfill {GPA: 3.9}
+
+{\bf Brigham Young University} \hfill {\em 2013-2019} \\
+B.S. Mechanical Engineering \hfill {GPA: 3.8}
+
+\end{rSection}
+
+\end{document}
